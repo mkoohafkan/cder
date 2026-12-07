@@ -1,9 +1,9 @@
 sensor_url = "https://cdec.water.ca.gov/reportapp/javareports?name=SensList"
-groups_url = "http://cdec.water.ca.gov/dynamicapp/queryGroup?s=&get_list=y"
+groups_url = "https://cdec.water.ca.gov/dynamicapp/queryGroup?s=&get_list=y"
 flags_url = "https://cdec.water.ca.gov/reportapp/javareports?name=FlagList"
-stations_url = "http://cdec.water.ca.gov/dynamicapp/staSearch"
-map_url = "https://cdec.water.ca.gov/webgis/?appid=cdecstation"
-meta_url = "http://cdec.water.ca.gov/dynamicapp/staMeta"
+stations_url = "https://cdec.water.ca.gov/dynamicapp/staSearch"
+map_url = "https://ferix.water.ca.gov/webgisslm/?appid=cdecstation"
+meta_url = "https://cdec.water.ca.gov/dynamicapp/staMeta"
 
 #' CDEC Station Metadata
 #'

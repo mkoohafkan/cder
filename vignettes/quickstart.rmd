@@ -112,8 +112,8 @@ problems(sgn)
 
 That's it! The CDEC Webservice currently does not support querying 
 station metadata. To browse station data, use the 
-[Station Search tool](http://cdec.water.ca.gov/dynamicapp/staSearch)
-or [Locator Map](https://cdec.water.ca.gov/webgis/?appid=cdecstation). These
+[Station Search tool](https://cdec.water.ca.gov/dynamicapp/staSearch)
+or [Locator Map](https://ferix.water.ca.gov/webgisslm/?appid=cdecstation). These
 URLs can also be accessed by calling `cdec_search_stations()` and 
 `cdec_map()`, respectively. See `help("cdec-search")` for more 
 information.To access the metadata page for a particular station, use
