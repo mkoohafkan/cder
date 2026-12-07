@@ -1,8 +1,8 @@
 test_that("query works", {
   skip_if_offline("cdec.water.ca.gov")
 
-  expect_warning(cdec_query("NSL", 100, "E", Sys.Date() - 5, Sys.Date()), NA)
-  expect_warning(cdec_query_group("SR1", Sys.Date() - 5, Sys.Date()), NA)
+  expect_warning(cdec_query("NSL", 100, "E", 2018-10-01, 2018-10-05), NA)
+  expect_warning(cdec_query_group("SR1", 2018-10-01, 2018-10-05), NA)
 })
 
 
