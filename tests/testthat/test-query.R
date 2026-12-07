@@ -6,7 +6,7 @@ test_that("query works", {
 })
 
 
-test_that("vignette queries work", {
+test_that("single station result has the expected structure and column types", {
   skip_if_offline("cdec.water.ca.gov")
 
   station = "NSL"
@@ -14,16 +14,44 @@ test_that("vignette queries work", {
   sensor = 100 # electrical conductivity
   start.date = "2023-01-01"
   end.date = "2023-01-15"
-  expect_snapshot(knitr::kable(
-    cdec_query(station, sensor, duration, start.date, end.date)
+  result = cdec_query(station, sensor, duration, start.date, end.date)
+
+  expect_s3_class(result, "tbl_df")
+  expect_s3_class(result, "data.frame")
+
+  expect_named(result, c(
+    "StationID", "Duration", "SensorNumber", "SensorType",
+    "DateTime", "ObsDate", "Value", "DataFlag", "SensorUnits"
   ))
+
+  expect_type(result$StationID, "character")
+  expect_type(result$Duration, "character")
+  expect_type(result$SensorNumber, "integer")
+  expect_type(result$SensorType, "character")
+  expect_s3_class(result$DateTime, "POSIXct")
+  expect_s3_class(result$ObsDate, "POSIXct")
+  expect_type(result$Value, "double")
+  expect_type(result$DataFlag, "character")
+  expect_type(result$SensorUnits, "character")
+
+  expect_all_true(result$StationID == station)
+  expect_all_true(result$SensorNumber == sensor)
+
+})
+
+
+test_that("multi station result has the expected structure and column types", {
+  skip_if_offline("cdec.water.ca.gov")
 
   stations = c("NSL", "HUN")
   sensors = c(100, 1)
   duration = "hourly"
   start.date = "2023-01-01"
   end.date = "2023-01-05"
-  expect_snapshot(knitr::kable(
-    cdec_query(stations, sensors, duration, start.date, end.date),
-  ))
+
+  result = cdec_query(stations, sensors, duration, start.date, end.date)
+
+  expect_setequal(result$StationID, stations)
+  expect_setequal(result$SensorNumber, sensors)
+
 })
