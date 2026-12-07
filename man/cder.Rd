@@ -2,8 +2,8 @@
 % Please edit documentation in R/package.r
 \docType{package}
 \name{cder}
-\alias{cder}
 \alias{cder-package}
+\alias{cder}
 \title{Interface to the California Data Exchange Center}
 \description{
 Access the CDEC Web Service from R.
@@ -29,5 +29,10 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Michael Koohafkan \email{michael.koohafkan@gmail.com}
+
+Authors:
+\itemize{
+  \item Michael Koohafkan \email{michael.koohafkan@gmail.com}
+}
 
 }

@@ -11,6 +11,6 @@ These objects are imported from other packages. Follow the links
 below to see their documentation.
 
 \describe{
-  \item{readr}{\code{\link[readr]{problems}}}
+  \item{readr}{\code{\link[readr:problems]{problems()}}}
 }}
 

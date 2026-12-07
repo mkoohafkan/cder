@@ -10,24 +10,30 @@ export(cdec_search_stations)
 export(cdec_sensors)
 export(cder_query)
 export(problems)
-importFrom(curl,curl_fetch_memory)
-importFrom(curl,handle_setheaders)
-importFrom(curl,handle_setopt)
-importFrom(curl,new_handle)
-importFrom(curl,parse_headers)
+importFrom(curl,
+  curl_fetch_memory,
+  handle_setheaders,
+  handle_setopt,
+  new_handle,
+  parse_headers
+)
 importFrom(dplyr,rename)
 importFrom(glue,glue)
 importFrom(lubridate,as_date)
-importFrom(readr,col_character)
-importFrom(readr,col_datetime)
-importFrom(readr,col_double)
-importFrom(readr,col_integer)
-importFrom(readr,cols)
-importFrom(readr,locale)
-importFrom(readr,problems)
-importFrom(readr,read_csv)
-importFrom(stringr,str_c)
-importFrom(stringr,str_split)
-importFrom(stringr,str_sub)
-importFrom(stringr,str_to_upper)
+importFrom(readr,
+  col_character,
+  col_datetime,
+  col_double,
+  col_integer,
+  cols,
+  locale,
+  problems,
+  read_csv
+)
+importFrom(stringr,
+  str_c,
+  str_split,
+  str_sub,
+  str_to_upper
+)
 importFrom(utils,browseURL)
