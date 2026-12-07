@@ -169,8 +169,13 @@ basic_query = function(url, col.spec) {
       call. = FALSE)
   value = rawToChar(result$content)
   Encoding(value) = "UTF-8"
-  res = read_csv(value, locale = locale(tz = cdec.tz),
-    na = "---", col_types = col.spec)
+  res = withCallingHandlers(
+    read_csv(I(value), locale = locale(tz = cdec.tz),
+      na = "---", col_types = col.spec),
+    warning = function(w)
+      if (inherits(w, "vroom_parse_issue"))
+        invokeRestart("muffleWarning")
+  )
   if (nrow(problems(res)) > 0L) {
     problem_tf = tempfile(fileext = ".csv")
     problem_rows = str_split(value, "\r\n",
