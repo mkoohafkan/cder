@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE coverage SYSTEM "https://raw.githubusercontent.com/cobertura/cobertura/master/cobertura/src/site/htdocs/xml/coverage-04.dtd">
-<coverage line-rate="0.752577319587629" branch-rate="0" lines-covered="73" lines-valid="97" branches-covered="0" branches-valid="0" complexity="0" version="4.1.0" timestamp="2026-12-20 07:04:23.459142">
+<coverage line-rate="0.752577319587629" branch-rate="0" lines-covered="73" lines-valid="97" branches-covered="0" branches-valid="0" complexity="0" version="4.1.0" timestamp="2026-12-20 07:12:59.26519">
   <sources>
     <source>/home/runner/work/cder/cder</source>
   </sources>

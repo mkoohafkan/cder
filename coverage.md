@@ -35,7 +35,7 @@
 | Line | Coverage | Source |
 | ---: | :--- | :--- |
 | 1 |  | `sensor_url = "https://cdec.water.ca.gov/reportapp/javareports?name=SensList"` |
-| 2 |  | `groups_url = "https://cdec.water.ca.gov/dynamicapp/queryGroup?s=&get_list=y"` |
+| 2 |  | `groups_url = "https://cdec.water.ca.gov/dynamicapp/queryGroup"` |
 | 3 |  | `flags_url = "https://cdec.water.ca.gov/reportapp/javareports?name=FlagList"` |
 | 4 |  | `stations_url = "https://cdec.water.ca.gov/dynamicapp/staSearch"` |
 | 5 |  | `map_url = "https://ferix.water.ca.gov/webgisslm/?appid=cdecstation"` |
