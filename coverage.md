@@ -1,11 +1,10 @@
-# cder coverage - 80.41%
+# cder coverage - 83.51%
 
 | File | Lines | Covered | Coverage |
 | --- | ---: | ---: | ---: |
 | [R/defunct.r](#rdefunctr) | 1 | 0 | 0.00% |
-| [R/list.r](#rlistr) | 6 | 4 | 66.67% |
-| [R/query.r](#rqueryr) | 88 | 72 | 81.82% |
-| Total | 95 | 76 | 80.00% |
+| [R/query.r](#rqueryr) | 88 | 73 | 82.95% |
+| Total | 89 | 73 | 82.02% |
 
 ## R/defunct.r
 
@@ -29,74 +28,6 @@
 | 16 |  | `cder_query = function(stations, sensors, durations, start.date, end.date) {` |
 | **17** | **!** | **`.Defunct("cdec_query")`** |
 | 18 |  | `}` |
-
-## R/list.r
-
-| Line | Coverage | Source |
-| ---: | :--- | :--- |
-| 1 |  | `sensor_url = "https://cdec.water.ca.gov/reportapp/javareports?name=SensList"` |
-| 2 |  | `groups_url = "https://cdec.water.ca.gov/dynamicapp/queryGroup"` |
-| 3 |  | `flags_url = "https://cdec.water.ca.gov/reportapp/javareports?name=FlagList"` |
-| 4 |  | `stations_url = "https://cdec.water.ca.gov/dynamicapp/staSearch"` |
-| 5 |  | `map_url = "https://ferix.water.ca.gov/webgisslm/?appid=cdecstation"` |
-| 6 |  | `meta_url = "https://cdec.water.ca.gov/dynamicapp/staMeta"` |
-| 7 |  |  |
-| 8 |  | *`#' CDEC Station Metadata`* |
-| 9 |  | *`#'`* |
-| 10 |  | *`#' Open the Metadata page for a station.`* |
-| 11 |  | *`#' @param station The three-letter station code.`* |
-| 12 |  | *``#' @param ... Additional arguments to pass to `browseURL`.``* |
-| 13 |  | *`#'`* |
-| 14 |  | *`#' @importFrom glue glue`* |
-| 15 |  | *`#' @export`* |
-| 16 |  | `cdec_meta = function(station, ...) {` |
-| 17 | 1x | `browseURL(url = glue("{meta_url}?station_id={station}"), ...)` |
-| 18 |  | `}` |
-| 19 |  |  |
-| 20 |  | *`#' CDEC Sensor Information`* |
-| 21 |  | *`#'`* |
-| 22 |  | *`#' Open the Sensor listing page.`* |
-| 23 |  | *``#' @param ... Additional arguments to pass to `browseURL`.``* |
-| 24 |  | *`#'`* |
-| 25 |  | *`#' @export`* |
-| 26 |  | `cdec_sensors = function(...) {` |
-| **27** | **!** | **`browseURL(url = sensor_url, ...)`** |
-| 28 |  | `}` |
-| 29 |  |  |
-| 30 |  | *`#' CDEC Data Flag Information`* |
-| 31 |  | *`#'`* |
-| 32 |  | *`#' Open the data flag listing page.`* |
-| 33 |  | *``#' @param ... Additional arguments to pass to `browseURL`.``* |
-| 34 |  | *`#'`* |
-| 35 |  | *`#' @export`* |
-| 36 |  | `cdec_data_flags = function(...) {` |
-| **37** | **!** | **`browseURL(url = flags_url, ...)`** |
-| 38 |  | `}` |
-| 39 |  |  |
-| 40 |  | *`#' CDEC Search Pages`* |
-| 41 |  | *`#' Open the CDEC station/group search page or map interface.`* |
-| 42 |  | *`#' @name cdec-search`* |
-| 43 |  | `NULL` |
-| 44 |  |  |
-| 45 |  | *`#' @describeIn cdec-search CDEC Group search page.`* |
-| 46 |  | *`#' @inheritParams cdec_meta`* |
-| 47 |  | *`#' @importFrom utils browseURL`* |
-| 48 |  | *`#' @export`* |
-| 49 |  | `cdec_search_groups = function(...) {` |
-| 50 | 1x | `browseURL(url = groups_url, ...)` |
-| 51 |  | `}` |
-| 52 |  |  |
-| 53 |  | *`#' @describeIn cdec-search CDEC Station search page.`* |
-| 54 |  | *`#' @export`* |
-| 55 |  | `cdec_search_stations = function(...) {` |
-| 56 | 1x | `browseURL(url = stations_url, ...)` |
-| 57 |  | `}` |
-| 58 |  |  |
-| 59 |  | *`#' @describeIn cdec-search CDEC Map locator page.`* |
-| 60 |  | *`#' @export`* |
-| 61 |  | `cdec_map = function(...) {` |
-| 62 | 1x | `browseURL(url = map_url, ...)` |
-| 63 |  | `}` |
 
 ## R/query.r
 
@@ -141,18 +72,18 @@
 | 37 |  | *`#' @importFrom glue glue`* |
 | 38 |  | *`#' @export`* |
 | 39 |  | `cdec_query = function(stations, sensors, durations, start.date, end.date, ...) {` |
-| 40 | 5x | `if (missing(stations)) {` |
+| 40 | 6x | `if (missing(stations)) {` |
 | 41 | 1x | `stop("No stations provided.", call. = FALSE)` |
 | 42 |  | `} else {` |
-| 43 | 4x | `station.comp = glue("Stations={str_c(str_to_upper(stations), collapse = '%2C')}")` |
+| 43 | 5x | `station.comp = glue("Stations={str_c(str_to_upper(stations), collapse = '%2C')}")` |
 | 44 |  | `}` |
-| 45 | 4x | `if (missing(sensors)) {` |
-| 46 | 1x | `sensor.comp = ""` |
+| 45 | 5x | `if (missing(sensors)) {` |
+| 46 | 2x | `sensor.comp = ""` |
 | 47 |  | `} else {` |
 | 48 | 3x | `sensor.comp = glue("&SensorNums={str_c(sensors, collapse = '%2C')}")` |
 | 49 |  | `}` |
-| 50 | 4x | `if (missing(durations)) {` |
-| **51** | **!** | **`duration.comp = ""`** |
+| 50 | 5x | `if (missing(durations)) {` |
+| 51 | 1x | `duration.comp = ""` |
 | 52 |  | `} else {` |
 | 53 | 4x | `durations = str_to_upper(str_sub(durations, 1, 1))` |
 | 54 | 4x | `if (!all(durations %in% valid.durations)) {` |
@@ -161,35 +92,35 @@
 | 57 |  | `}` |
 | 58 | 3x | `duration.comp = glue("&dur_code={str_c(durations, collapse = '%2C')}")` |
 | 59 |  | `}` |
-| 60 | 3x | `if (missing(start.date)) {` |
+| 60 | 4x | `if (missing(start.date)) {` |
 | **61** | **!** | **`start.comp = ""`** |
 | 62 |  | `} else {` |
-| 63 | 3x | `start.date = as_date(start.date)` |
-| 64 | 3x | `start.comp = glue("&Start={start.date}")` |
+| 63 | 4x | `start.date = as_date(start.date)` |
+| 64 | 4x | `start.comp = glue("&Start={start.date}")` |
 | 65 |  | `}` |
-| 66 | 3x | `if (missing(end.date)) {` |
+| 66 | 4x | `if (missing(end.date)) {` |
 | **67** | **!** | **`end.comp = ""`** |
 | 68 |  | `} else {` |
-| 69 | 3x | `end.date = as_date(end.date)` |
-| 70 | 3x | `end.comp = glue("&End={end.date}")` |
+| 69 | 4x | `end.date = as_date(end.date)` |
+| 70 | 4x | `end.comp = glue("&End={end.date}")` |
 | 71 |  | `}` |
 | 72 |  | *`# query`* |
-| 73 | 3x | `result = basic_query(` |
-| 74 | 3x | `glue("{single_query_url}?",` |
-| 75 | 3x | `"{station.comp}", "{sensor.comp}", "{duration.comp}",` |
-| 76 | 3x | `"{start.comp}", "{end.comp}"),` |
-| 77 | 3x | `station.spec` |
+| 73 | 4x | `result = basic_query(` |
+| 74 | 4x | `glue("{single_query_url}?",` |
+| 75 | 4x | `"{station.comp}", "{sensor.comp}", "{duration.comp}",` |
+| 76 | 4x | `"{start.comp}", "{end.comp}"),` |
+| 77 | 4x | `station.spec` |
 | 78 |  | `)` |
-| 79 | 3x | `rename(result,` |
-| 80 | 3x | `StationID = "STATION_ID",` |
-| 81 | 3x | `DateTime = "DATE TIME",` |
-| 82 | 3x | `SensorType = "SENSOR_TYPE",` |
-| 83 | 3x | `Value = "VALUE",` |
-| 84 | 3x | `DataFlag = "DATA_FLAG",` |
-| 85 | 3x | `SensorUnits = "UNITS",` |
-| 86 | 3x | `SensorNumber = "SENSOR_NUMBER",` |
-| 87 | 3x | `Duration = "DURATION",` |
-| 88 | 3x | `ObsDate = "OBS DATE"` |
+| 79 | 4x | `rename(result,` |
+| 80 | 4x | `StationID = "STATION_ID",` |
+| 81 | 4x | `DateTime = "DATE TIME",` |
+| 82 | 4x | `SensorType = "SENSOR_TYPE",` |
+| 83 | 4x | `Value = "VALUE",` |
+| 84 | 4x | `DataFlag = "DATA_FLAG",` |
+| 85 | 4x | `SensorUnits = "UNITS",` |
+| 86 | 4x | `SensorNumber = "SENSOR_NUMBER",` |
+| 87 | 4x | `Duration = "DURATION",` |
+| 88 | 4x | `ObsDate = "OBS DATE"` |
 | 89 |  | `)` |
 | 90 |  | `}` |
 | 91 |  |  |
@@ -264,23 +195,23 @@
 | 160 |  | *`#' @importFrom stringr str_split`* |
 | 161 |  | *`#' @keywords internal`* |
 | 162 |  | `basic_query = function(url, col.spec) {` |
-| 163 | 5x | `result = curl_fetch_memory(url, handle = cder_handle())` |
-| 164 | 5x | `if (result$status_code != 200L)` |
+| 163 | 6x | `result = curl_fetch_memory(url, handle = cder_handle())` |
+| 164 | 6x | `if (result$status_code != 200L)` |
 | **165** | **!** | **`stop("CDEC query failed with status ",`** |
 | **166** | **!** | **`parse_headers(result$headers)[1], "\n",`** |
 | **167** | **!** | **`parse(text = rawToChar(result$content)), "\n",`** |
 | **168** | **!** | **`"URL request: ", result$url,`** |
 | **169** | **!** | **`call. = FALSE)`** |
-| 170 | 5x | `value = rawToChar(result$content)` |
-| 171 | 5x | `Encoding(value) = "UTF-8"` |
-| 172 | 5x | `res = withCallingHandlers(` |
-| 173 | 5x | `read_csv(I(value), locale = locale(tz = cdec.tz),` |
-| 174 | 5x | `na = "---", col_types = col.spec),` |
-| 175 | 5x | `warning = function(w)` |
-| 176 | 5x | `if (inherits(w, "vroom_parse_issue"))` |
-| 177 | 5x | `invokeRestart("muffleWarning")` |
+| 170 | 6x | `value = rawToChar(result$content)` |
+| 171 | 6x | `Encoding(value) = "UTF-8"` |
+| 172 | 6x | `res = withCallingHandlers(` |
+| 173 | 6x | `read_csv(I(value), locale = locale(tz = cdec.tz),` |
+| 174 | 6x | `na = "---", col_types = col.spec, progress = FALSE),` |
+| 175 | 6x | `warning = function(w)` |
+| 176 | 6x | `if (inherits(w, "vroom_parse_issue"))` |
+| 177 | 6x | `invokeRestart("muffleWarning")` |
 | 178 |  | `)` |
-| 179 | 5x | `if (nrow(problems(res)) > 0L) {` |
+| 179 | 6x | `if (nrow(problems(res)) > 0L) {` |
 | **180** | **!** | **`problem_tf = tempfile(fileext = ".csv")`** |
 | **181** | **!** | **`problem_rows = str_split(value, "\r\n",`** |
 | **182** | **!** | **`simplify = TRUE)[c(1, problems(res)$row)]`** |
@@ -288,7 +219,7 @@
 | **184** | **!** | **`warning("Parsing problems detected. Output written to ",`** |
 | **185** | **!** | **`problem_tf, call. = FALSE)`** |
 | 186 |  | `}` |
-| 187 | 5x | `res` |
+| 187 | 6x | `res` |
 | 188 |  | `}` |
 | 189 |  |  |
 | 190 |  | *`#' cder curl handle`* |
@@ -298,10 +229,10 @@
 | 194 |  | *`#' @importFrom curl new_handle handle_setopt handle_setheaders`* |
 | 195 |  | *`#' @keywords internal`* |
 | 196 |  | `cder_handle = function() {` |
-| 197 | 5x | `h = new_handle()` |
-| 198 | 5x | `handle_setopt(h, connecttimeout = getOption("cder.timeout"))` |
-| 199 | 5x | `handle_setheaders(h, Accept = "application/json")` |
-| 200 | 5x | `h` |
+| 197 | 6x | `h = new_handle()` |
+| 198 | 6x | `handle_setopt(h, connecttimeout = getOption("cder.timeout"))` |
+| 199 | 6x | `handle_setheaders(h, Accept = "application/json")` |
+| 200 | 6x | `h` |
 | 201 |  | `}` |
 | 202 |  |  |
 | 203 |  | *`#' Column specification for station data queries.`* |
