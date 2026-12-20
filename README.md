@@ -5,6 +5,7 @@
 [![Project Status: Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![R-CMD-check](https://github.com/mkoohafkan/cder/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mkoohafkan/cder/actions/workflows/R-CMD-check.yaml)
 [![CRAN_Download_Badge](https://cranlogs.r-pkg.org/badges/grand-total/cder)](http://cran.r-project.org/package=cder)
+[![Test Coverage](https://raw.githubusercontent.com/mkoohafkan/cder/refs/heads/gh-test-coverage/coverage.svg)](https://github.com/mkoohafkan/cder/blob/gh-test-coverage/coverage.md)
 <!-- badges: end -->
 
 This package provides an R interface to the 
