@@ -171,7 +171,7 @@ basic_query = function(url, col.spec) {
   Encoding(value) = "UTF-8"
   res = withCallingHandlers(
     read_csv(I(value), locale = locale(tz = cdec.tz),
-      na = "---", col_types = col.spec,  progress = FALSE),
+      na = "---", col_types = col.spec, progress = FALSE),
     warning = function(w)
       if (inherits(w, "vroom_parse_issue"))
         invokeRestart("muffleWarning")
