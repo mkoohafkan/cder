@@ -3,4 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   quickstart: quickstart.html
-last_built: 2026-12-20T16:04Z
+last_built: 2026-12-20T18:40Z
+urls:
+  reference: https://hydroecology.net/cder/reference
+  article: https://hydroecology.net/cder/articles
