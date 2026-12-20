@@ -1,35 +1,34 @@
-# cder coverage - 74.49%
+# cder coverage - 75.26%
 
 | File | Lines | Covered | Coverage |
 | --- | ---: | ---: | ---: |
-| [R/deprecated.r](#rdeprecatedr) | 2 | 0 | 0.00% |
+| [R/defunct.r](#rdefunctr) | 1 | 0 | 0.00% |
 | [R/list.r](#rlistr) | 6 | 4 | 66.67% |
 | [R/query.r](#rqueryr) | 88 | 67 | 76.14% |
-| Total | 96 | 71 | 73.96% |
+| Total | 95 | 71 | 74.74% |
 
-## R/deprecated.r
+## R/defunct.r
 
 | Line | Coverage | Source |
 | ---: | :--- | :--- |
-| 1 |  | *`#' @title Deprecated functions in package \pkg{cder}.`* |
-| 2 |  | *`#' @description The functions listed below are deprecated. Alternative `* |
-| 3 |  | *`#'   functions with similar`* |
-| 4 |  | *`#'   functionality are mentioned. Help pages for deprecated functions are`* |
-| 5 |  | *`#'   available at \code{help("cder-deprecated")}.`* |
-| 6 |  | *`#' @name Deprecated`* |
-| 7 |  | *`#' @aliases cder-deprecated`* |
+| 1 |  | *`#' @title Defunct functions in package \pkg{cder}.`* |
+| 2 |  | *`#' @description The functions listed below are defunct.`* |
+| 3 |  | *`#'   Alternative functions with similar functionality are mentioned.`* |
+| 4 |  | *`#'   Help pages for deprecated functions are available at`* |
+| 5 |  | *`#'   \code{help("cder-defunct")}.`* |
+| 6 |  | *`#' @name Defunct`* |
+| 7 |  | *`#' @aliases cder-defunct`* |
 | 8 |  | *`#' @keywords internal`* |
 | 9 |  | `NULL` |
 | 10 |  |  |
-| 11 |  | *`#' @rdname Deprecated`* |
+| 11 |  | *`#' @rdname Defunct`* |
 | 12 |  | *`#' @section \code{cder_query}:`* |
 | 13 |  | *`#' For \code{cder_query}, use \code{\link{cdec_query}}.`* |
 | 14 |  | *`#'`* |
 | 15 |  | *`#' @export`* |
 | 16 |  | `cder_query = function(stations, sensors, durations, start.date, end.date) {` |
-| **17** | **!** | **`.Deprecated("cdec_query")`** |
-| **18** | **!** | **`cdec_query(stations, sensors, durations, start.date, end.date)`** |
-| 19 |  | `}` |
+| **17** | **!** | **`.Defunct("cdec_query")`** |
+| 18 |  | `}` |
 
 ## R/list.r
 
