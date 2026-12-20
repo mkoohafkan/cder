@@ -1,3 +1,9 @@
+# cder 0.4
+
+- Update URL for station group search.
+- Improved messaging when parse errors are encountered.
+- Old function names are now defunct.
+
 # cder 0.3-1
 
 - This patch version fixes an issue in package tests that cause CRAN
