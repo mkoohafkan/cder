@@ -57,6 +57,22 @@ test_that("multi station result has the expected structure and column types", {
 })
 
 
+test_that("cdec_query accepts omitted durations", {
+  skip_if_offline("cdec.water.ca.gov")
+
+  result <- cdec_query(
+    stations = "NSL",
+    start.date = "2023-01-01",
+    end.date = "2023-01-05"
+  )
+
+  expect_named(result, c(
+    "StationID", "Duration", "SensorNumber", "SensorType",
+    "DateTime", "ObsDate", "Value", "DataFlag", "SensorUnits"
+  ))
+})
+
+
 test_that("cdec_query_group returns the documented columns", {
   skip_if_offline()
 
