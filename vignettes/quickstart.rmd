@@ -1,7 +1,5 @@
 ---
 title: "Quick Start with CDER"
-author: "Michael Koohafkan"
-date: "2026-12-06"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Quick Start}
@@ -98,12 +96,12 @@ facilitate further investigation.
 sgn = cdec_query('SGN', 20, start.date = "2022-07-02",
   end.date = "2022-07-03")
 #> Warning: Parsing problems detected. Output written to
-#> C:\Users\micha\AppData\Local\Temp\RtmpUtMTeW\file47b84bd83217.csv
+#> C:\Users\micha\AppData\Local\Temp\RtmpWYfpgV\file69a850c3640f.csv
 problems(sgn)
 #> # A tibble: 1 × 5
 #>     row   col expected actual file                                              
 #>   <int> <int> <chr>    <chr>  <chr>                                             
-#> 1    26     7 a double BRT    C:/Users/micha/AppData/Local/Temp/RtmpUtMTeW/vroo…
+#> 1    26     7 a double BRT    C:/Users/micha/AppData/Local/Temp/RtmpWYfpgV/vroo…
 ```
 
 That's it! The CDEC Webservice currently does not support querying 
