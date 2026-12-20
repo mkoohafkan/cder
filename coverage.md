@@ -1,11 +1,11 @@
-# cder coverage - 75.26%
+# cder coverage - 80.41%
 
 | File | Lines | Covered | Coverage |
 | --- | ---: | ---: | ---: |
 | [R/defunct.r](#rdefunctr) | 1 | 0 | 0.00% |
 | [R/list.r](#rlistr) | 6 | 4 | 66.67% |
-| [R/query.r](#rqueryr) | 88 | 67 | 76.14% |
-| Total | 95 | 71 | 74.74% |
+| [R/query.r](#rqueryr) | 88 | 72 | 81.82% |
+| Total | 95 | 76 | 80.00% |
 
 ## R/defunct.r
 
@@ -141,23 +141,23 @@
 | 37 |  | *`#' @importFrom glue glue`* |
 | 38 |  | *`#' @export`* |
 | 39 |  | `cdec_query = function(stations, sensors, durations, start.date, end.date, ...) {` |
-| 40 | 3x | `if (missing(stations)) {` |
-| **41** | **!** | **`stop("No stations provided.", call. = FALSE)`** |
+| 40 | 5x | `if (missing(stations)) {` |
+| 41 | 1x | `stop("No stations provided.", call. = FALSE)` |
 | 42 |  | `} else {` |
-| 43 | 3x | `station.comp = glue("Stations={str_c(str_to_upper(stations), collapse = '%2C')}")` |
+| 43 | 4x | `station.comp = glue("Stations={str_c(str_to_upper(stations), collapse = '%2C')}")` |
 | 44 |  | `}` |
-| 45 | 3x | `if (missing(sensors)) {` |
-| **46** | **!** | **`sensor.comp = ""`** |
+| 45 | 4x | `if (missing(sensors)) {` |
+| 46 | 1x | `sensor.comp = ""` |
 | 47 |  | `} else {` |
 | 48 | 3x | `sensor.comp = glue("&SensorNums={str_c(sensors, collapse = '%2C')}")` |
 | 49 |  | `}` |
-| 50 | 3x | `if (missing(durations)) {` |
+| 50 | 4x | `if (missing(durations)) {` |
 | **51** | **!** | **`duration.comp = ""`** |
 | 52 |  | `} else {` |
-| 53 | 3x | `durations = str_to_upper(str_sub(durations, 1, 1))` |
-| 54 | 3x | `if (!all(durations %in% valid.durations)) {` |
-| **55** | **!** | **`stop("Invalid duration codes detected: ",`** |
-| **56** | **!** | **`paste(setdiff(durations, valid.durations), collapse = ", "))`** |
+| 53 | 4x | `durations = str_to_upper(str_sub(durations, 1, 1))` |
+| 54 | 4x | `if (!all(durations %in% valid.durations)) {` |
+| 55 | 1x | `stop("Invalid duration codes detected: ",` |
+| 56 | 1x | `paste(setdiff(durations, valid.durations), collapse = ", "))` |
 | 57 |  | `}` |
 | 58 | 3x | `duration.comp = glue("&dur_code={str_c(durations, collapse = '%2C')}")` |
 | 59 |  | `}` |
@@ -216,39 +216,39 @@
 | 112 |  | *`#' @importFrom glue glue`* |
 | 113 |  | *`#' @export`* |
 | 114 |  | `cdec_query_group = function(groups, start.date, end.date, ...) {` |
-| 115 | 1x | `if (missing(groups)) {` |
-| **116** | **!** | **`stop("No groups provided.", call. = FALSE)`** |
+| 115 | 3x | `if (missing(groups)) {` |
+| 116 | 1x | `stop("No groups provided.", call. = FALSE)` |
 | 117 |  | `} else {` |
-| 118 | 1x | `group.comp = glue("GroupIds={str_c(str_to_upper(groups), collapse = '%2C')}")` |
+| 118 | 2x | `group.comp = glue("GroupIds={str_c(str_to_upper(groups), collapse = '%2C')}")` |
 | 119 |  | `}` |
-| 120 | 1x | `if (missing(start.date)) {` |
+| 120 | 2x | `if (missing(start.date)) {` |
 | **121** | **!** | **`start.comp = ""`** |
 | 122 |  | `} else {` |
-| 123 | 1x | `start.date = as_date(start.date)` |
-| 124 | 1x | `start.comp = glue("&Start={start.date}")` |
+| 123 | 2x | `start.date = as_date(start.date)` |
+| 124 | 2x | `start.comp = glue("&Start={start.date}")` |
 | 125 |  | `}` |
-| 126 | 1x | `if (missing(end.date)) {` |
+| 126 | 2x | `if (missing(end.date)) {` |
 | **127** | **!** | **`end.comp = ""`** |
 | 128 |  | `} else {` |
-| 129 | 1x | `end.date = as_date(end.date)` |
-| 130 | 1x | `end.comp = glue("&End={end.date}")` |
+| 129 | 2x | `end.date = as_date(end.date)` |
+| 130 | 2x | `end.comp = glue("&End={end.date}")` |
 | 131 |  | `}` |
 | 132 |  | *`# query`* |
-| 133 | 1x | `result = basic_query(` |
-| 134 | 1x | `glue("{group_query_url}?",` |
-| 135 | 1x | `"{group.comp}", "{start.comp}", "{end.comp}"),` |
-| 136 | 1x | `group.spec` |
+| 133 | 2x | `result = basic_query(` |
+| 134 | 2x | `glue("{group_query_url}?",` |
+| 135 | 2x | `"{group.comp}", "{start.comp}", "{end.comp}"),` |
+| 136 | 2x | `group.spec` |
 | 137 |  | `)` |
-| 138 | 1x | `rename(result,` |
-| 139 | 1x | `StationID = "STATION_ID",` |
-| 140 | 1x | `DateTime = "ACTUAL_DATE",` |
-| 141 | 1x | `SensorType = "SENSOR_TYPE",` |
-| 142 | 1x | `Value = "VALUE",` |
-| 143 | 1x | `DataFlag = "DATA_FLAG",` |
-| 144 | 1x | `SensorUnits = "UNITS",` |
-| 145 | 1x | `SensorNumber = "SENSOR_NUM",` |
-| 146 | 1x | `Duration = "DUR_CODE",` |
-| 147 | 1x | `ObsDate = "OBS_DATE"` |
+| 138 | 2x | `rename(result,` |
+| 139 | 2x | `StationID = "STATION_ID",` |
+| 140 | 2x | `DateTime = "ACTUAL_DATE",` |
+| 141 | 2x | `SensorType = "SENSOR_TYPE",` |
+| 142 | 2x | `Value = "VALUE",` |
+| 143 | 2x | `DataFlag = "DATA_FLAG",` |
+| 144 | 2x | `SensorUnits = "UNITS",` |
+| 145 | 2x | `SensorNumber = "SENSOR_NUM",` |
+| 146 | 2x | `Duration = "DUR_CODE",` |
+| 147 | 2x | `ObsDate = "OBS_DATE"` |
 | 148 |  | `)` |
 | 149 |  | `}` |
 | 150 |  |  |
@@ -264,23 +264,23 @@
 | 160 |  | *`#' @importFrom stringr str_split`* |
 | 161 |  | *`#' @keywords internal`* |
 | 162 |  | `basic_query = function(url, col.spec) {` |
-| 163 | 4x | `result = curl_fetch_memory(url, handle = cder_handle())` |
-| 164 | 4x | `if (result$status_code != 200L)` |
+| 163 | 5x | `result = curl_fetch_memory(url, handle = cder_handle())` |
+| 164 | 5x | `if (result$status_code != 200L)` |
 | **165** | **!** | **`stop("CDEC query failed with status ",`** |
 | **166** | **!** | **`parse_headers(result$headers)[1], "\n",`** |
 | **167** | **!** | **`parse(text = rawToChar(result$content)), "\n",`** |
 | **168** | **!** | **`"URL request: ", result$url,`** |
 | **169** | **!** | **`call. = FALSE)`** |
-| 170 | 4x | `value = rawToChar(result$content)` |
-| 171 | 4x | `Encoding(value) = "UTF-8"` |
-| 172 | 4x | `res = withCallingHandlers(` |
-| 173 | 4x | `read_csv(I(value), locale = locale(tz = cdec.tz),` |
-| 174 | 4x | `na = "---", col_types = col.spec),` |
-| 175 | 4x | `warning = function(w)` |
-| 176 | 4x | `if (inherits(w, "vroom_parse_issue"))` |
-| 177 | 4x | `invokeRestart("muffleWarning")` |
+| 170 | 5x | `value = rawToChar(result$content)` |
+| 171 | 5x | `Encoding(value) = "UTF-8"` |
+| 172 | 5x | `res = withCallingHandlers(` |
+| 173 | 5x | `read_csv(I(value), locale = locale(tz = cdec.tz),` |
+| 174 | 5x | `na = "---", col_types = col.spec),` |
+| 175 | 5x | `warning = function(w)` |
+| 176 | 5x | `if (inherits(w, "vroom_parse_issue"))` |
+| 177 | 5x | `invokeRestart("muffleWarning")` |
 | 178 |  | `)` |
-| 179 | 4x | `if (nrow(problems(res)) > 0L) {` |
+| 179 | 5x | `if (nrow(problems(res)) > 0L) {` |
 | **180** | **!** | **`problem_tf = tempfile(fileext = ".csv")`** |
 | **181** | **!** | **`problem_rows = str_split(value, "\r\n",`** |
 | **182** | **!** | **`simplify = TRUE)[c(1, problems(res)$row)]`** |
@@ -288,7 +288,7 @@
 | **184** | **!** | **`warning("Parsing problems detected. Output written to ",`** |
 | **185** | **!** | **`problem_tf, call. = FALSE)`** |
 | 186 |  | `}` |
-| 187 | 4x | `res` |
+| 187 | 5x | `res` |
 | 188 |  | `}` |
 | 189 |  |  |
 | 190 |  | *`#' cder curl handle`* |
@@ -298,10 +298,10 @@
 | 194 |  | *`#' @importFrom curl new_handle handle_setopt handle_setheaders`* |
 | 195 |  | *`#' @keywords internal`* |
 | 196 |  | `cder_handle = function() {` |
-| 197 | 4x | `h = new_handle()` |
-| 198 | 4x | `handle_setopt(h, connecttimeout = getOption("cder.timeout"))` |
-| 199 | 4x | `handle_setheaders(h, Accept = "application/json")` |
-| 200 | 4x | `h` |
+| 197 | 5x | `h = new_handle()` |
+| 198 | 5x | `handle_setopt(h, connecttimeout = getOption("cder.timeout"))` |
+| 199 | 5x | `handle_setheaders(h, Accept = "application/json")` |
+| 200 | 5x | `h` |
 | 201 |  | `}` |
 | 202 |  |  |
 | 203 |  | *`#' Column specification for station data queries.`* |
