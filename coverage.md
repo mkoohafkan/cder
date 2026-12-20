@@ -3,8 +3,10 @@
 | File | Lines | Covered | Coverage |
 | --- | ---: | ---: | ---: |
 | [R/defunct.r](#rdefunctr) | 1 | 0 | 0.00% |
+| [R/list.r](#rlistr) | 6 | 6 | 100.00% |
 | [R/query.r](#rqueryr) | 88 | 73 | 82.95% |
-| Total | 89 | 73 | 82.02% |
+| [R/zzz.r](#rzzzr) | 2 | 2 | 100.00% |
+| Total | 97 | 81 | 83.51% |
 
 ## R/defunct.r
 
@@ -28,6 +30,12 @@
 | 16 |  | `cder_query = function(stations, sensors, durations, start.date, end.date) {` |
 | **17** | **!** | **`.Defunct("cdec_query")`** |
 | 18 |  | `}` |
+
+## R/list.r
+
+
+No missed lines.
+
 
 ## R/query.r
 
@@ -257,3 +265,9 @@
 | 222 |  | `VALUE = col_double(), DATA_FLAG = col_character(),` |
 | 223 |  | `UNITS = col_character()` |
 | 224 |  | `)` |
+
+## R/zzz.r
+
+
+No missed lines.
+
