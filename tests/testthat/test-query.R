@@ -55,3 +55,36 @@ test_that("multi station result has the expected structure and column types", {
   expect_setequal(result$SensorNumber, sensors)
 
 })
+
+
+test_that("cdec_query_group returns the documented columns", {
+  skip_if_offline()
+
+  result <- cdec_query_group(
+    groups = "SR1",
+    start.date = "2023-08-01",
+    end.date = "2023-08-01"
+  )
+
+  expect_named(
+    result,
+    c("StationID", "Duration", "SensorNumber", "SensorType",
+      "DateTime", "ObsDate", "Value", "DataFlag", "SensorUnits")
+  )
+})
+
+
+test_that("queries validate required arguments and duration codes", {
+  expect_error(
+    cdec_query(sensors = 100),
+    "No stations provided"
+  )
+  expect_error(
+    cdec_query_group(),
+    "No groups provided"
+  )
+  expect_error(
+    cdec_query("NSL", durations = "invalid"),
+    "Invalid duration codes detected"
+  )
+})
